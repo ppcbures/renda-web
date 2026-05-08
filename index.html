@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>René & Hanka — 5. září 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ivory:   #FAF7F2;
+      --rose:    #C9897A;
+      --rose-lt: #E8C4BC;
+      --sage:    #8FA882;
+      --sage-lt: #C7D9C2;
+      --gold:    #C4A35A;
+      --brown:   #2C1A12;
+      --brown-m: #6B4C3B;
+      --brown-l: #A0846E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ivory);
+      color: var(--brown);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      gap: clamp(20px, 4vw, 52px);
+      padding: 18px 24px;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(196, 163, 90, 0.2);
+      transition: padding 0.3s;
+    }
+
+    nav a {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--brown-m);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--rose); }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100svh;
+      min-height: 580px;
+      display: grid;
+      grid-template-columns: 55% 45%;
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        grid-template-columns: 1fr;
+        grid-template-rows: 52vh 1fr;
+        height: auto;
+        min-height: 100svh;
+      }
+    }
+
+    .hero-photo-col {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      filter: saturate(0.88);
+      display: block;
+    }
+
+    .hero-text-col {
+      background: var(--brown);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(40px, 6vw, 80px) clamp(28px, 5vw, 64px);
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--rose-lt);
+      margin-bottom: 20px;
+    }
+
+    .hero-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 5.5vw, 5rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .hero-names .amp {
+      font-size: 0.65em;
+      font-style: normal;
+      opacity: 0.6;
+      margin: 0 6px;
+    }
+
+    .hero-date {
+      font-size: clamp(0.72rem, 1.4vw, 0.88rem);
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 44px;
+    }
+
+    .countdown {
+      display: flex;
+      gap: clamp(12px, 2.5vw, 28px);
+      justify-content: center;
+    }
+
+    .count-unit {
+      text-align: center;
+    }
+
+    .count-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 600;
+      line-height: 1;
+      color: #fff;
+    }
+
+    .count-label {
+      font-size: 0.58rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-top: 4px;
+    }
+
+    .count-sep {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: rgba(255,255,255,0.2);
+      align-self: flex-start;
+      padding-top: 4px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.58rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 28px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.35), transparent);
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: clamp(64px, 10vh, 120px) clamp(20px, 5vw, 60px);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--brown);
+      line-height: 1.15;
+      margin-bottom: clamp(32px, 5vh, 56px);
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin: 16px 0 clamp(32px, 5vh, 56px);
+    }
+
+    /* ── STORY ── */
+    #pribeh {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: center;
+    }
+
+    @media (max-width: 700px) {
+      #pribeh { grid-template-columns: 1fr; }
+    }
+
+    .story-img-wrap {
+      position: relative;
+    }
+
+    .story-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -16px -16px 16px 16px;
+      border: 1px solid var(--rose-lt);
+      border-radius: 2px;
+      z-index: 0;
+    }
+
+    .story-img {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 2px;
+      z-index: 1;
+      filter: saturate(0.9);
+    }
+
+    .story-text p {
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+      line-height: 1.85;
+      color: var(--brown-m);
+      margin-bottom: 20px;
+    }
+
+    blockquote {
+      border-left: 2px solid var(--gold);
+      padding-left: 20px;
+      margin: 32px 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      color: var(--brown);
+      line-height: 1.5;
+    }
+
+    /* ── DETAILS ── */
+    #detaily {
+      background: linear-gradient(135deg, #F5EDE3 0%, #EDE4D8 100%);
+      max-width: 100%;
+      padding: clamp(64px, 10vh, 120px) clamp(20px, 5vw, 60px);
+    }
+
+    #detaily .inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .detail-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .detail-card {
+      background: #fff;
+      border-radius: 4px;
+      padding: clamp(28px, 4vw, 44px);
+      text-align: center;
+      box-shadow: 0 4px 32px rgba(44,26,18,0.07);
+      border-top: 3px solid var(--gold);
+    }
+
+    .detail-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .detail-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 10px;
+    }
+
+    .detail-card p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--brown-l);
+    }
+
+    .detail-card strong {
+      color: var(--brown-m);
+      font-weight: 500;
+    }
+
+    /* ── PROGRAM ── */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+      max-width: 600px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--rose-lt), var(--sage-lt));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 36px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -28px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--rose);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--rose-lt);
+    }
+
+    .timeline-time {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .timeline-item h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 4px;
+    }
+
+    .timeline-item p {
+      font-size: 0.88rem;
+      color: var(--brown-l);
+      line-height: 1.6;
+    }
+
+    /* ── RSVP ── */
+    #rsvp {
+      background: var(--brown);
+      max-width: 100%;
+      padding: clamp(64px, 10vh, 120px) clamp(20px, 5vw, 60px);
+      color: #fff;
+    }
+
+    #rsvp .inner {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    #rsvp .section-label { color: var(--rose-lt); }
+    #rsvp .section-title { color: #fff; }
+
+    #rsvp p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 500px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    .rsvp-form input,
+    .rsvp-form select,
+    .rsvp-form textarea {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 3px;
+      padding: 14px 18px;
+      color: #fff;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      width: 100%;
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+    }
+
+    .rsvp-form input::placeholder,
+    .rsvp-form textarea::placeholder { color: rgba(255,255,255,0.35); }
+
+    .rsvp-form select option { background: var(--brown); }
+
+    .rsvp-form input:focus,
+    .rsvp-form select:focus,
+    .rsvp-form textarea:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,0.11);
+    }
+
+    .rsvp-form textarea { resize: vertical; min-height: 90px; }
+
+    .btn-submit {
+      margin-top: 8px;
+      background: var(--gold);
+      color: var(--brown);
+      border: none;
+      border-radius: 3px;
+      padding: 16px 40px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: #D4B46A;
+      transform: translateY(-2px);
+    }
+
+    .btn-submit:active { transform: translateY(0); }
+
+    .rsvp-success {
+      display: none;
+      padding: 20px;
+      background: rgba(143, 168, 130, 0.2);
+      border: 1px solid var(--sage);
+      border-radius: 3px;
+      color: var(--sage-lt);
+      font-size: 0.95rem;
+      margin-top: 16px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1C0F09;
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+    }
+
+    footer .footer-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 8px;
+    }
+
+    footer .heart { color: var(--rose); margin: 0 4px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#pribeh">Náš příběh</a>
+    <a href="#detaily">Kdy & Kde</a>
+    <a href="#program">Program</a>
+    <a href="#rsvp">Potvrdit účast</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-photo-col">
+      <img class="hero-photo" src="c6a7d5c0-be8f-4353-9d72-7e1ab3e7c6b1.jfif" alt="René a Hanka">
+    </div>
+    <div class="hero-text-col">
+      <p class="hero-eyebrow">Zveme vás na svatbu</p>
+      <h1 class="hero-names">
+        René <span class="amp">&</span> Hanka
+      </h1>
+      <p class="hero-date">5. září 2026 &nbsp;·&nbsp; Průhonice</p>
+      <div class="countdown">
+        <div class="count-unit">
+          <div class="count-num" id="cd-days">—</div>
+          <div class="count-label">Dní</div>
+        </div>
+        <div class="count-sep">·</div>
+        <div class="count-unit">
+          <div class="count-num" id="cd-hours">—</div>
+          <div class="count-label">Hodin</div>
+        </div>
+        <div class="count-sep">·</div>
+        <div class="count-unit">
+          <div class="count-num" id="cd-minutes">—</div>
+          <div class="count-label">Minut</div>
+        </div>
+        <div class="count-sep">·</div>
+        <div class="count-unit">
+          <div class="count-num" id="cd-seconds">—</div>
+          <div class="count-label">Sekund</div>
+        </div>
+      </div>
+      <div class="scroll-hint">Scroll</div>
+    </div>
+  </div>
+
+  <!-- PŘÍBĚH -->
+  <section id="pribeh">
+    <div class="story-img-wrap">
+      <img class="story-img" src="c6a7d5c0-be8f-4353-9d72-7e1ab3e7c6b1.jfif" alt="Hanka a René">
+    </div>
+    <div class="story-text">
+      <p class="section-label">Náš příběh</p>
+      <h2 class="section-title">Jak to všechno<br>začalo</h2>
+      <div class="divider"></div>
+      <p>
+        Potkali jsme se úplnou náhodou na jednom horském výletu, kde nám oba připadalo, že toho druhého známe celý život. Sdílené výhledy, společné mlčení a nekončící rozhovory — od prvního dne bylo jasné, že tohle je něco zvláštního.
+      </p>
+      <blockquote>
+        „Láska není o tom najít dokonalého člověka,<br>ale vidět nedokonalého člověka dokonale."
+      </blockquote>
+      <p>
+        Po třech letech společných dobrodružství, cestování a každodenních maličkostí se René v zimě 2024 rozhodl, že chce tyhle chvíle prožívat s Hankou navždy. Řekla ano.
+      </p>
+    </div>
+  </section>
+
+  <!-- DETAILY -->
+  <div id="detaily">
+    <div class="inner">
+      <p class="section-label">Informace</p>
+      <h2 class="section-title">Kdy & Kde</h2>
+      <div class="divider"></div>
+      <div class="detail-cards">
+        <div class="detail-card">
+          <div class="detail-icon">📅</div>
+          <h3>Datum</h3>
+          <p><strong>Sobota, 5. září 2026</strong><br>Sraz hostů od 13:30<br>Obřad ve 14:00</p>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon">📍</div>
+          <h3>Místo obřadu</h3>
+          <p><strong>Zámek Průhonice</strong><br>Průhonický park<br>252 43 Průhonice</p>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon">🥂</div>
+          <h3>Recepce</h3>
+          <p><strong>Restaurace v areálu</strong><br>Přesun pěšky (5 minut)<br>Večeře od 18:00</p>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon">🏨</div>
+          <h3>Ubytování</h3>
+          <p><strong>Hotel Floret</strong><br>Průhonice 57<br>Blok rezervací do 31. 7.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRAM -->
+  <section id="program">
+    <p class="section-label">Harmonogram dne</p>
+    <h2 class="section-title">Program</h2>
+    <div class="divider"></div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <p class="timeline-time">13:30</p>
+        <h4>Příjezd hostů</h4>
+        <p>Uvítací prosecco v zámeckém nádvoří</p>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-time">14:00</p>
+        <h4>Svatební obřad</h4>
+        <p>Slavnostní obřad v kapli sv. Kateřiny</p>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-time">15:00</p>
+        <h4>Fotografování & Gratulace</h4>
+        <p>Skupinové focení v parku, přípitky a sdílení radosti</p>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-time">17:00</p>
+        <h4>Koktejlová hodinka</h4>
+        <p>Aperitiv a lehké canapés na terase</p>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-time">18:00</p>
+        <h4>Slavnostní večeře</h4>
+        <p>Čtyřchodové menu, první tanec, proslovy</p>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-time">21:00</p>
+        <h4>Taneční zábava</h4>
+        <p>Živá kapela, tanec až do ranních hodin</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <div id="rsvp">
+    <div class="inner">
+      <p class="section-label">Potvrdit účast</p>
+      <h2 class="section-title">Přijdete?</h2>
+      <p>
+        Budeme rádi, když nám dáte vědět do <strong style="color:rgba(255,255,255,0.75)">30. června 2026</strong>.<br>
+        Pomozte nám naplánovat den snů — vyplňte prosím formulář níže.
+      </p>
+      <form class="rsvp-form" id="rsvp-form">
+        <div class="form-row">
+          <input type="text" placeholder="Vaše jméno a příjmení" required>
+          <input type="email" placeholder="E-mail">
+        </div>
+        <div class="form-row">
+          <select>
+            <option value="" disabled selected>Počet osob</option>
+            <option>1 osoba</option>
+            <option>2 osoby</option>
+            <option>3 osoby</option>
+            <option>4 osoby</option>
+          </select>
+          <select>
+            <option value="" disabled selected>Jídelní omezení</option>
+            <option>Žádná</option>
+            <option>Vegetarián/ka</option>
+            <option>Vegan/ka</option>
+            <option>Bezlepková dieta</option>
+            <option>Jiné (napište do poznámky)</option>
+          </select>
+        </div>
+        <textarea placeholder="Poznámka pro novomanžele..."></textarea>
+        <button type="submit" class="btn-submit">Potvrdit účast</button>
+        <div class="rsvp-success" id="rsvp-success">
+          Děkujeme! Těšíme se na vás. 🥂
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-names">René <span class="heart">♥</span> Hanka</p>
+    <p>5. září 2026 &nbsp;·&nbsp; Průhonice</p>
+  </footer>
+
+  <script>
+    // Countdown
+    const wedding = new Date('2026-09-05T14:00:00');
+
+    function updateCountdown() {
+      const diff = wedding - new Date();
+      if (diff <= 0) {
+        ['days','hours','minutes','seconds'].forEach(u =>
+          document.getElementById('cd-' + u).textContent = '0'
+        );
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-days').textContent    = String(d).padStart(2,'0');
+      document.getElementById('cd-hours').textContent   = String(h).padStart(2,'0');
+      document.getElementById('cd-minutes').textContent = String(m).padStart(2,'0');
+      document.getElementById('cd-seconds').textContent = String(s).padStart(2,'0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // RSVP submit
+    document.getElementById('rsvp-form').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('rsvp-success').style.display = 'block';
+      e.target.querySelectorAll('input, select, textarea, button').forEach(el => el.disabled = true);
+    });
+
+    // Nav shrink on scroll
+    window.addEventListener('scroll', () => {
+      document.querySelector('nav').style.padding =
+        window.scrollY > 60 ? '12px 24px' : '18px 24px';
+    });
+  </script>
+</body>
+</html>
